@@ -3,6 +3,7 @@ import opendataloader_pdf
 import tempfile
 import os
 import json
+import re
 import shutil
 
 # ─── 페이지 설정 ───
@@ -51,8 +52,47 @@ st.markdown("""
     }
     
     .gold-accent { color: #c8a96e; }
+
+    /* 마크다운 텍스트 가독성 */
+    .stMarkdown p {
+        line-height: 1.8;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        margin-bottom: 0.75em;
+    }
+    .stMarkdown h1 { margin-top: 1.5em; }
+    .stMarkdown h2 { margin-top: 1.2em; }
+    .stMarkdown h3 { margin-top: 1em; }
+    .stMarkdown ul, .stMarkdown ol {
+        padding-left: 1.5em;
+        line-height: 1.8;
+    }
+    .stMarkdown li { margin-bottom: 0.3em; }
+    .stMarkdown table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1em 0;
+    }
+    .stMarkdown th, .stMarkdown td {
+        border: 1px solid #ddd;
+        padding: 6px 12px;
+        text-align: left;
+    }
+
+    /* 코드·pre 줄바꿈 */
+    pre, code {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+    }
 </style>
 """, unsafe_allow_html=True)
+
+def _clean(text: str) -> str:
+    """PDF 추출 텍스트의 과도한 공백·빈 줄 정규화"""
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    text = '\n'.join(line.rstrip() for line in text.splitlines())
+    return text.strip()
 
 # ─── 헤더 ───
 st.markdown("# 📄 PDF 구조 파서")
@@ -193,16 +233,17 @@ if uploaded_files:
                                         "보기 모드", ["렌더링", "원문"],
                                         horizontal=True, key=f"view_{fname}"
                                     )
+                                    cleaned = _clean(content)
                                     if view_mode == "렌더링":
-                                        st.markdown(content)
+                                        st.markdown(cleaned)
                                     else:
-                                        st.code(content, language="markdown")
-                                
+                                        st.code(cleaned, language="markdown")
+
                                 elif ext_label == "HTML":
                                     st.code(content, language="html")
-                                
+
                                 else:
-                                    st.text(content)
+                                    st.code(_clean(content), language="text")
                                 
                                 # 다운로드 버튼
                                 st.download_button(
