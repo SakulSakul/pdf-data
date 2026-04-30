@@ -49,6 +49,10 @@ st.markdown("""
     [data-testid="stFileUploaderDropzoneInstructions"] > div > small {
         font-size: 12px !important;
     }
+    [data-testid="stFileUploaderDropzone"] button {
+        font-size: 13px !important;
+        padding: 4px 12px !important;
+    }
     
     /* 탭 스타일 */
     .stTabs [data-baseweb="tab-list"] {
