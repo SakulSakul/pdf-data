@@ -33,6 +33,22 @@ st.markdown("""
         border-radius: 12px;
         padding: 1rem;
     }
+    [data-testid="stFileUploader"] label,
+    [data-testid="stFileUploader"] span,
+    [data-testid="stFileUploader"] p,
+    [data-testid="stFileUploader"] small {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] {
+        font-size: 14px !important;
+    }
+    [data-testid="stFileUploaderDropzoneInstructions"] > div > span {
+        font-size: 14px !important;
+    }
+    [data-testid="stFileUploaderDropzoneInstructions"] > div > small {
+        font-size: 12px !important;
+    }
     
     /* 탭 스타일 */
     .stTabs [data-baseweb="tab-list"] {
